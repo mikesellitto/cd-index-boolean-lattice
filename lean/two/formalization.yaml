@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 project:
-  name: "A third conjecture on the cd-index of the Boolean lattice is false, and infinite families for three conjectures"
+  name: "Counterexamples to Mahajan's conjectures on the cd-index of the Boolean lattice: Conjecture 2 and three infinite families"
   description: >-
     The cd-index of the Boolean lattice B_n is the polynomial in c = a + b and d = ab + ba
     whose expansion is the ab-index of B_n. S. Mahajan (arXiv:math/0211390, 2002) wrote
@@ -11,8 +11,11 @@ project:
     proves three more results in Lean 4. First, Conjecture 2 is false. Conjecture 2 says
     that beta(M, m, L, n) >= beta(M, n, L, m) if n > m and the list M is not empty. For
     M = (14), m = 2, L = (8, 0), n = 3 the values are 248291708643500760 and
-    248661783213228000 (rank 36). Second, a recursion for beta on lists is true for all
-    lists. Third, three infinite families: beta(2, j, 2, 2, 2) < beta(2, 2, j, 2, 2) for
+    248661783213228000 (rank 36). Second, the list recursion of the preprint of Mahajan
+    is true for each list M that is not the empty list and is not the list (0). The list
+    (0) has a separate start value, beta((0)) = 1. This recursion is a result of the
+    preprint. It is not a new result. Lean proves it from the definition by descent sets.
+    Third, three new infinite families: beta(2, j, 2, 2, 2) < beta(2, 2, j, 2, 2) for
     each j >= 3, thus Conjecture 1 is false for i = 2, l = 5 and each j >= 3.
     beta(j, 2, 8, 0, 3) < beta(j, 3, 8, 0, 2) for each j >= 14, against Conjecture 2.
     beta(0, 5, 0, j, 5) < beta(0, 4, 0, j, 6) for each j >= 7, against Conjecture 3. The
@@ -26,12 +29,18 @@ project:
   responsible_maintainers: ["Mike Sellitto"]
   license: "MIT"
 sources:
-  - title: "A third conjecture on the cd-index of the Boolean lattice is false, and infinite families for three conjectures"
+  - title: "Counterexamples to Mahajan's conjectures on the cd-index of the Boolean lattice: Conjecture 2 and three infinite families"
     id: "https://github.com/mikesellitto/cd-index-boolean-lattice"
     type: "original-proof"
     relationship: "other"
     note: >-
-      This repository is the first presentation of these results, as far as we know. On 29
+      The new results are the counterexample to Conjecture 2 (beta_14_2_8_0_3,
+      beta_14_3_8_0_2, beta_14_2_8_0_3_lt, conjecture2_false) and the three infinite
+      families (beta_2_j_2_2_2_lt, beta_2_2_2_j_2_lt, beta_j_2_8_0_3_lt, beta_0_5_0_j_5_lt,
+      conjecture1_2_j_5_false). The theorems beta_rec and beta_zero are not new. They are
+      the list recursion of the preprint of Mahajan and its start value. See the next
+      source. This repository is the first presentation of the new results, as far as we
+      know. On 29
       November 2026 we read the lists of the works that cite the preprint, the survey of
       Bayer, the papers of Ehrenborg and of Fan and He, GitHub code and pull requests of
       projects of machine proofs, and the Palomar registry. We found no earlier statement
@@ -43,8 +52,13 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      The source of the definitions and of the conjectures (Conjecture 1 in Section 5.2,
-      Conjecture 3 in Section 7.1). The source is a preprint.
+      The source of the definitions, of the conjectures and of the list recursion. The
+      theorems beta_rec and beta_zero formalize the recursion beta(M) = beta(S(M)) of this
+      preprint and its start value. The preprint states the recursion. This repository
+      gives a Lean proof of it from the count of permutations by descent set. The
+      counterexamples and the infinite families are not in the preprint. The registry
+      rule for an original result permits only the relationships background and other,
+      thus this entry has the relationship background. The source is a preprint.
   - title: "The cd-index: a survey"
     authors: ["Margaret M. Bayer"]
     id: "arXiv:1901.04939"
