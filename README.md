@@ -93,8 +93,7 @@ A search program gave these results. Lean does not check them.
 
 - Conjecture 1 has no counterexample below the degree 19.
 - Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25.
-- Conjecture 1 is also false for i = 2, l = 5 and each j from 3 to 60.
-- Conjecture 2 has no counterexample below the degree 35. It has 13 counterexamples at the degree 35.
+- Conjecture 1 is also false for i = 2, l = 5 and each j from 3 to 60. The first part does not check this in Lean. The addition proves it for each j ≥ 3 (theorem `conjecture1_2_j_5_false`).
 
 ## What Lean proves
 
@@ -355,7 +354,7 @@ The family F1 shows that Conjecture 1 is false for i = 2, l = 5 and each j ≥ 3
 The family F2 gives infinitely many counterexamples to Conjecture 2.
 The family F3 gives infinitely many counterexamples to Conjecture 3.
 
-The member j = 3 of the family F1 and the member j = 7 of the family F3 are the counterexamples of the first part of this repository. All other members are new.
+The member j = 3 of the family F1 and the member j = 7 of the family F3 are the counterexamples that the first part of this repository proves in Lean. The first part also reports the members j = 4 to 60 of the family F1 as the result of a search program, without a Lean proof. No other member is in the first part.
 The paper states the symmetry β(v) = β(v*) for the reverse v* of a word v (Section 1.3). The second inequality of the family F1 is the mirror image of the first inequality under this symmetry. Lean does not use the symmetry. Lean proves each of the two inequalities from the table.
 
 ### What Lean proves in the addition

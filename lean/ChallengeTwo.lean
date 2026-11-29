@@ -114,8 +114,9 @@ How this file states the definitions.
   classical theorem. This file uses the theorem as the definition of the ab-index of `B_n`. Thus
   `abIndex n` is the sum of the descent words of all permutations of length `n`. Lean does not
   verify the classical theorem.
-* A permutation of length `n` is an `Equiv.Perm (Fin n)`. The paper uses the values `1, …, n`.
-  This file uses the values `0, …, n - 1`. The order of the values is the same.
+* A permutation of length `n` is an `Equiv.Perm (Fin n)`. The usual statement of the classical
+  theorem uses the values `1, …, n`. This file uses the values `0, …, n - 1`. The order of the
+  values is the same.
 * A cd-word is a `List CD`. A cd-polynomial is a function with finite support from the cd-words
   to the integers.
 * `expand Φ` replaces `c` with `a + b` and `d` with `a b + b a`.

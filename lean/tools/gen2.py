@@ -3,8 +3,8 @@
 The script copies the definitions of Challenge.lean from tools/gen.py. The new definitions are
 written one time here. Thus ChallengeTwo.lean and CdIndex/DefsTwo.lean have the same text for the
 new definitions. ChallengeTwo.lean does not state the theorems of Challenge.lean. Thus the script
-replaces the references to those theorems in four comments. The script does not change a
-definition.
+replaces the references to those theorems in four comments. The script also corrects one
+sentence of the header. The script does not change a definition.
 The script also checks that each theorem statement occurs word for word in the proof files.
 Usage: python3 tools/gen2.py   (run in the directory lean/)"""
 import json
@@ -69,8 +69,16 @@ def replace_all(text, pairs):
     return text
 
 
+OLD_VALUES = '''* A permutation of length `n` is an `Equiv.Perm (Fin n)`. The paper uses the values `1, …, n`.
+  This file uses the values `0, …, n - 1`. The order of the values is the same.
+'''
+NEW_VALUES = '''* A permutation of length `n` is an `Equiv.Perm (Fin n)`. The usual statement of the classical
+  theorem uses the values `1, …, n`. This file uses the values `0, …, n - 1`. The order of the
+  values is the same.
+'''
 HEAD = replace_all(gen.HEAD, [(OLD_TITLE, NEW_TITLE), (OLD_SCOPE, NEW_SCOPE), (OLD_TAIL, NEW_TAIL),
-                              (OLD_SEC, NEW_SEC), (OLD_UNIQUE, NEW_UNIQUE)])
+                              (OLD_SEC, NEW_SEC), (OLD_UNIQUE, NEW_UNIQUE),
+                              (OLD_VALUES, NEW_VALUES)])
 
 # ChallengeTwo.lean does not state these three theorems. Only the comments change.
 DEFS1 = replace_all(gen.DEFS, [
