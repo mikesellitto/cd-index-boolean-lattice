@@ -1,12 +1,13 @@
 module
 
 public import CdIndex.Tables
+public import CdIndex.Tables25
 public import CdIndex.Faithful
 
 /-!
 # The coefficients
 
-The kernel verified the tables in `CdIndex.Tables`. This file reads the coefficients from the
+The kernel verified the tables in `CdIndex.Tables` and `CdIndex.Tables25`. This file reads the coefficients from the
 tables.
 -/
 

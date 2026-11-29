@@ -75,7 +75,7 @@ The Lean proof has these parts.
 
 - `CdIndex/Insert.lean` and `CdIndex/Recursion.lean` prove a recursion for the ab-index of B_(n+1). The recursion puts the largest entry into each position of a permutation of length n. The files then prove that a recursion on cd-polynomials has the ab-index as its expansion, for each n.
 - `CdIndex/Algebra.lean` and `CdIndex/Faithful.lean` prove that the expansion from cd-polynomials to ab-polynomials is injective. Thus the cd-index exists and is unique for each n ≥ 1.
-- `CdIndex/Tables.lean` contains tables of coefficients. The script `lean/tools/table.py` writes the tables. The Lean kernel checks each table by calculation (`decide +kernel`). Thus the proof does not trust the script.
+- `CdIndex/Tables.lean` and `CdIndex/Tables25.lean` contain tables of coefficients. The script `lean/tools/table.py` writes the tables. The Lean kernel checks each table by calculation (`decide +kernel`). Thus the proof does not trust the script.
 - `CdIndex/Values.lean` and `CdIndex/Conjecture.lean` read the coefficients and prove the final theorems.
 
 The proof does not use `native_decide`.

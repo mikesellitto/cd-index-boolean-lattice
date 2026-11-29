@@ -94,4 +94,13 @@ if __name__ == '__main__':
         out.append('')
         print(name, len(ws), [(tuple(M), gamma(word(M))) for M in targets])
     out += ['end CdIndex', '', 'end', '']
-    (here / 'CdIndex' / 'Tables.lean').write_text('\n'.join(out))
+    # The registry accepts at most 10,000 lines for each Lean file.
+    # Thus the last table goes into a second file.
+    cut = max(i for i, x in enumerate(out) if x.startswith('set_option maxRecDepth'))
+    head = out[:out.index('local notation "N" => Tree.node') + 2]
+    first = out[:cut] + ['end CdIndex', '', 'end', '']
+    second = (['module', '', 'public import CdIndex.Tables', '', '/-!', '# Tables of coefficients, second file', '',
+               'The script `tools/table.py` writes this file. See `CdIndex.Tables`.', '-/', '']
+              + head[head.index('@[expose] public section'):] + out[cut:])
+    (here / 'CdIndex' / 'Tables.lean').write_text('\n'.join(first))
+    (here / 'CdIndex' / 'Tables25.lean').write_text('\n'.join(second))
