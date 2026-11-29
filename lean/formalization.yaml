@@ -17,8 +17,10 @@ project:
     the pairs (5, 5) and (4, 6) (rank 26) the values are 1287894857340 and 1288645806880.
     The Lean proof shows that the cd-index exists and is unique for each n, proves a
     recursion for it for all n, and then the Lean kernel checks tables of coefficients.
-    The source is a preprint. Conjecture 2 and Conjecture 4 are not refuted. No infinite
-    family of counterexamples is proved. Lean does not define graded posets. It uses the
+    The source is a preprint. The theorems of this entry do not refute
+    Conjecture 2 and Conjecture 4 and do not prove an infinite family. The file
+    ChallengeTwo.lean of the same repository refutes Conjecture 2 and proves three infinite
+    families. Lean does not define graded posets. It uses the
     classical count of permutations by descent set as the definition of the ab-index of the
     Boolean lattice. The proof does not use native_decide.
   authors: ["Mike Sellitto"]

@@ -1,10 +1,10 @@
-# Two conjectures on the cd-index of the Boolean lattice are false
+# Three conjectures on the cd-index of the Boolean lattice are false
 
 This repository gives counterexamples to Conjecture 1 and Conjecture 3 of the paper
 "The cd-index of the Boolean lattice" by S. Mahajan (arXiv:math/0211390, 2002).
 Lean 4 checks the proofs.
 
-Conjecture 2 and Conjecture 4 of the paper are not refuted. No infinite family of counterexamples is proved.
+The branch `conj2` also refutes Conjecture 2 and proves three infinite families of counterexamples. See the section "Addition: Conjecture 2 is false, and three infinite families". Conjecture 4 of the paper is not refuted.
 
 ## The source
 
@@ -94,7 +94,7 @@ A search program gave these results. Lean does not check them.
 - Conjecture 1 has no counterexample below the degree 19.
 - Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25.
 - Conjecture 1 is also false for i = 2, l = 5 and each j from 3 to 60.
-- Conjecture 2 has no counterexample to the degree 28. Conjecture 4 has no counterexample to the degree 27.
+- Conjecture 2 has no counterexample below the degree 35. It has 13 counterexamples at the degree 35. Conjecture 4 has no counterexample to the degree 40.
 
 ## What Lean proves
 
@@ -302,7 +302,6 @@ A reviewer agent read the full text of the paper of Ehrenborg, the paper of Fan 
 ## Addition: Conjecture 2 is false, and three infinite families
 
 This section describes the files that the statement file `lean/ChallengeTwo.lean` covers.
-The first lines of this README are older than this section. Conjecture 2 is refuted here. Infinite families are proved here.
 Conjecture 4 is not refuted.
 
 ### Conjecture 2
@@ -410,5 +409,5 @@ The check of the table for degree 35 needed 50 seconds and a peak memory of 5.5 
 
 - The comparator tool did not run on this computer.
 - No person checked the Lean proofs line by line. An AI agent wrote them.
-- This addition did not run a new search for prior work. The section "Prior work" describes the earlier searches.
+- Prior work for the addition, on 2026-11-29: we read the titles of the works that cite the preprint. We searched GitHub code for "0211390". We searched the pull requests of `lefttosolve2/open-math-agents` for "0211390", "Mahajan" and "cd-index". We read the list of the results of `aliromman/math`. We read the list of recent entries of the Palomar registry. We found nothing about these conjectures. We did not search GitLab or Google Scholar for the addition.
 - The author of the paper did not confirm the counterexamples.
