@@ -196,7 +196,7 @@ theorem beta_rec (M : List ℕ) (hM : M ≠ []) (h0 : M ≠ [0]) :
   rw [e1, e2]
   rfl
 
-/-- The paper gives `β((0)) = 1`. -/
+/-- The start value of the recursion: `β((0)) = 1`. -/
 theorem beta_zero : beta [0] = 1 := by
   rw [beta_eq_lbeta [0] (by simp), lbeta_zero]
 

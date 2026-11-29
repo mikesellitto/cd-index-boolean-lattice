@@ -136,6 +136,10 @@ How this file states the definitions.
 * `SpecialCase` is the special case in the theorem of Section 7.2, with the added condition
   `1 ≤ n`. For `n = 0` the list `(M, n−1, L, m+1)` has a negative entry, and the paper defines
   the coefficient of such a list to be zero.
+* `beta_rec` is the lemma `β(S(M)) = β(M)` for a list `M` that is not empty and is not `(0)`.
+  For the list `(0)` the sum `S(M)` is empty and `β((0)) = 1`.
+* The three theorems with a number `j` give infinite families of counterexamples to
+  Conjecture 1, Conjecture 2 and Conjecture 3. The source does not contain these families.
 * `Conjecture2` is Conjecture 2. The list `(M, m, L, n)` is `M ++ m :: (L ++ [n])`. The list
   `L` can be empty, as in the paper. The list `M` is not empty.
 * `decrements M` contains the lists of the first sum of `S(M)`. Such a list has one positive
@@ -288,6 +292,42 @@ theorem beta_14_2_8_0_3_lt : beta [14, 2, 8, 0, 3] < beta [14, 3, 8, 0, 2] := by
 
 /-- **Conjecture 2 is false.** -/
 theorem conjecture2_false : ¬ Conjecture2 := by
+  sorry
+
+/-- The recursion `β(M) = β(S(M))` of the paper. The first sum has one term for each positive
+entry of `M`. The second sum has one term for each pair of adjacent entries of `M`. -/
+theorem beta_rec (M : List ℕ) (hM : M ≠ []) (h0 : M ≠ [0]) :
+    beta M = ((decrements M).map beta).sum + ((merges M).map beta).sum := by
+  sorry
+
+/-- The start value of the recursion: `β((0)) = 1`. -/
+theorem beta_zero : beta [0] = 1 := by
+  sorry
+
+/-- `β(2, j, 2, 2, 2) < β(2, 2, j, 2, 2)` for each `j ≥ 3`. -/
+theorem beta_2_j_2_2_2_lt (j : ℕ) (hj : 3 ≤ j) :
+    beta [2, j, 2, 2, 2] < beta [2, 2, j, 2, 2] := by
+  sorry
+
+/-- `β(2, 2, 2, j, 2) < β(2, 2, j, 2, 2)` for each `j ≥ 3`. -/
+theorem beta_2_2_2_j_2_lt (j : ℕ) (hj : 3 ≤ j) :
+    beta [2, 2, 2, j, 2] < beta [2, 2, j, 2, 2] := by
+  sorry
+
+/-- **The inequality of Conjecture 2 is false for `M = (j)`, `m = 2`, `L = (8, 0)`, `n = 3`
+and each `j ≥ 14`.** -/
+theorem beta_j_2_8_0_3_lt (j : ℕ) (hj : 14 ≤ j) :
+    beta [j, 2, 8, 0, 3] < beta [j, 3, 8, 0, 2] := by
+  sorry
+
+/-- **The inequality of Conjecture 3 is false for `M = (0)`, `L = (0, j)`, `N = ()`, the
+pairs `(5, 5)` and `(4, 6)` and each `j ≥ 7`.** -/
+theorem beta_0_5_0_j_5_lt (j : ℕ) (hj : 7 ≤ j) :
+    beta [0, 5, 0, j, 5] < beta [0, 4, 0, j, 6] := by
+  sorry
+
+/-- **Conjecture 1 is false for `i = 2`, `l = 5` and each `j ≥ 3`.** -/
+theorem conjecture1_2_j_5_false (j : ℕ) (hj : 3 ≤ j) : ¬ Conjecture1For 2 j 5 := by
   sorry
 
 end CdIndex

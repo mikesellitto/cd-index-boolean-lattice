@@ -298,3 +298,117 @@ As far as we know, the counterexamples are new. The searches ran on 2026-11-29.
 - The full Palomar registry (1594 entries on 2026-11-29) and its list of recent entries. No entry about the cd-index.
 
 A reviewer agent read the full text of the paper of Ehrenborg, the paper of Fan and He, and the survey of Bayer. Each cites the preprint for results that the preprint proves. None mentions the conjectures. We did not read the full text of the paper of Reading. We did not search GitLab with success.
+
+## Addition: Conjecture 2 is false, and three infinite families
+
+This section describes the files that the statement file `lean/ChallengeTwo.lean` covers.
+The first lines of this README are older than this section. Conjecture 2 is refuted here. Infinite families are proved here.
+Conjecture 4 is not refuted.
+
+### Conjecture 2
+
+The text of the paper is this.
+
+> Conjecture 2. Let m, n be non-negative integers such that n > m. Also let L and M be any two lists. Then β(M,m,L,n) ≥ β(M,n,L,m), if M is non-empty.
+
+The counterexample has M = (14), m = 2, L = (8, 0) and n = 3. The two lists have the degree 35. The coefficients are in Ψ(B_36).
+
+| list | coefficient |
+|---|---|
+| (14, 2, 8, 0, 3) | 248291708643500760 |
+| (14, 3, 8, 0, 2) | 248661783213228000 |
+
+The conjecture says that the first coefficient is not smaller than the second coefficient. The first coefficient is smaller.
+
+The table for these two lists has 7615 cd-words. The registry accepts at most 10,000 lines for each Lean file.
+Thus the script `lean/tools/table35.py` writes four subtrees into four files. The file `lean/CdIndex/Tables35.lean` joins the subtrees.
+The kernel verifies each subtree in a separate theorem. The method is the method of the first tables: `checkTree` and `tree_sound`.
+
+### The recursion in the list notation
+
+The paper proves β(S(M)) = β(M). In the list notation the sum S(M) has two parts.
+The first part has one list for each positive entry of M. That entry is decreased by 1.
+The second part has one list for each pair of adjacent entries m and m' of M. The two entries are replaced with the one entry m + m' + 1.
+The Lean functions `decrements` and `merges` give these lists. The theorem `beta_rec` is the recursion. Lean proves it from the recursion for cd-words.
+
+### The infinite families
+
+Let A and B be fixed lists. The theorem `polyLT_tpl` says that the sequence j ↦ β(A, j, B) is a polynomial sequence.
+The degree is at most the weight of A and B. The weight is the sum of the entries of A and B plus two times the number of the entries of A and B.
+The proof uses the recursion. The forward difference of the sequence is a sum of sequences of the same type with a smaller weight.
+
+Let D(j) be the difference of two such sequences, with the weights at most W.
+The values D(0), ..., D(W) give all forward differences of D at the position 0. Each forward difference of an order larger than W is zero.
+From the forward differences at a position j, an addition of neighbours gives the forward differences at the position j + 1.
+If no forward difference at the position j0 is negative and D(j0) is positive, then D(j) is positive for each j ≥ j0.
+The theorem `pos_of_cert` is this certificate. The kernel calculates the check `certOK`.
+The kernel reads the values D(0), ..., D(W) from a verified table.
+
+| family | result | W | j0 | cd-words in the table |
+|---|---|---|---|---|
+| F1 | β(2, j, 2, 2, 2) < β(2, 2, j, 2, 2) and β(2, 2, 2, j, 2) < β(2, 2, j, 2, 2) for each j ≥ 3 | 16 | 3 | 9839 |
+| F2 | β(j, 2, 8, 0, 3) < β(j, 3, 8, 0, 2) for each j ≥ 14 | 21 | 14 | 10947 |
+| F3 | β(0, 5, 0, j, 5) < β(0, 4, 0, j, 6) for each j ≥ 7 | 18 | 7 | 4391 |
+
+The family F1 shows that Conjecture 1 is false for i = 2, l = 5 and each j ≥ 3.
+The family F2 gives infinitely many counterexamples to Conjecture 2.
+The family F3 gives infinitely many counterexamples to Conjecture 3.
+
+### What Lean proves in the addition
+
+```lean
+theorem beta_14_2_8_0_3 : beta [14, 2, 8, 0, 3] = 248291708643500760
+
+theorem beta_14_3_8_0_2 : beta [14, 3, 8, 0, 2] = 248661783213228000
+
+theorem beta_14_2_8_0_3_lt : beta [14, 2, 8, 0, 3] < beta [14, 3, 8, 0, 2]
+
+theorem conjecture2_false : ¬ Conjecture2
+
+theorem beta_rec (M : List ℕ) (hM : M ≠ []) (h0 : M ≠ [0]) :
+    beta M = ((decrements M).map beta).sum + ((merges M).map beta).sum
+
+theorem beta_zero : beta [0] = 1
+
+theorem beta_2_j_2_2_2_lt (j : ℕ) (hj : 3 ≤ j) :
+    beta [2, j, 2, 2, 2] < beta [2, 2, j, 2, 2]
+
+theorem beta_2_2_2_j_2_lt (j : ℕ) (hj : 3 ≤ j) :
+    beta [2, 2, 2, j, 2] < beta [2, 2, j, 2, 2]
+
+theorem beta_j_2_8_0_3_lt (j : ℕ) (hj : 14 ≤ j) :
+    beta [j, 2, 8, 0, 3] < beta [j, 3, 8, 0, 2]
+
+theorem beta_0_5_0_j_5_lt (j : ℕ) (hj : 7 ≤ j) :
+    beta [0, 5, 0, j, 5] < beta [0, 4, 0, j, 6]
+
+theorem conjecture1_2_j_5_false (j : ℕ) (hj : 3 ≤ j) : ¬ Conjecture1For 2 j 5
+```
+
+All theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. See [`lean/AXIOMS-two.txt`](lean/AXIOMS-two.txt).
+
+### The files of the addition
+
+- `lean/ChallengeTwo.lean` is the statement file. `lean/comparator-two.json` is the configuration for the comparator tool.
+- `lean/CdIndex/DefsTwo.lean` contains the new definitions. The script `lean/tools/gen2.py` writes the two files from one text.
+- `lean/CdIndex/Tables35*.lean` and `lean/CdIndex/Conjecture2.lean` refute Conjecture 2.
+- `lean/CdIndex/ListRec.lean` proves the recursion in the list notation.
+- `lean/CdIndex/Poly.lean` contains the polynomial sequences and the certificate.
+- `lean/CdIndex/Family.lean` proves that j ↦ β(A, j, B) is a polynomial sequence.
+- `lean/CdIndex/TableF*.lean` and `lean/CdIndex/Families.lean` contain the tables and the theorems of the three families. The script `lean/tools/family.py` writes them.
+
+### How to build the addition
+
+```
+cd lean && lake build CdIndexTwo ChallengeTwo && lake env lean AuditTwo.lean
+```
+
+The check of the largest table (`TableF2`) needed 84 seconds and a peak memory of 8.6 GB on the computer of the author.
+The check of the table for degree 35 needed 50 seconds and a peak memory of 5.5 GB.
+
+### Not verified in the addition
+
+- The comparator tool did not run on this computer.
+- No person checked the Lean proofs line by line. An AI agent wrote them.
+- This addition did not run a new search for prior work. The section "Prior work" describes the earlier searches.
+- The author of the paper did not confirm the counterexamples.

@@ -9,6 +9,7 @@ import pathlib
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import gen  # noqa: E402
+import family  # noqa: E402
 
 here = pathlib.Path(__file__).resolve().parent.parent
 
@@ -33,7 +34,11 @@ The paper gives a recursion for the coefficients (Section 3.1 and Section 4.1).
 '''
 OLD_TAIL = '''  the coefficient of such a list to be zero.
 '''
-NEW_TAIL = OLD_TAIL + '''* `Conjecture2` is Conjecture 2. The list `(M, m, L, n)` is `M ++ m :: (L ++ [n])`. The list
+NEW_TAIL = OLD_TAIL + '''* `beta_rec` is the lemma `β(S(M)) = β(M)` for a list `M` that is not empty and is not `(0)`.
+  For the list `(0)` the sum `S(M)` is empty and `β((0)) = 1`.
+* The three theorems with a number `j` give infinite families of counterexamples to
+  Conjecture 1, Conjecture 2 and Conjecture 3. The source does not contain these families.
+* `Conjecture2` is Conjecture 2. The list `(M, m, L, n)` is `M ++ m :: (L ++ [n])`. The list
   `L` can be empty, as in the paper. The list `M` is not empty.
 * `decrements M` contains the lists of the first sum of `S(M)`. Such a list has one positive
   entry of `M` decreased by 1. `merges M` contains the lists of the second sum of `S(M)`. Such
@@ -76,6 +81,17 @@ theorem beta_14_3_8_0_2 : beta [14, 3, 8, 0, 2] = 248661783213228000'''),
 theorem beta_14_2_8_0_3_lt : beta [14, 2, 8, 0, 3] < beta [14, 3, 8, 0, 2]'''),
 ('Conjecture2', r'''/-- **Conjecture 2 is false.** -/
 theorem conjecture2_false : ¬ Conjecture2'''),
+('ListRec', r'''/-- The recursion `β(M) = β(S(M))` of the paper. The first sum has one term for each positive
+entry of `M`. The second sum has one term for each pair of adjacent entries of `M`. -/
+theorem beta_rec (M : List ℕ) (hM : M ≠ []) (h0 : M ≠ [0]) :
+    beta M = ((decrements M).map beta).sum + ((merges M).map beta).sum'''),
+('ListRec', r'''/-- The start value of the recursion: `β((0)) = 1`. -/
+theorem beta_zero : beta [0] = 1'''),
+]
+STMTS += [('Families', s) for s in family.statements()]
+STMTS += [
+('Families', r'''/-- **Conjecture 1 is false for `i = 2`, `l = 5` and each `j ≥ 3`.** -/
+theorem conjecture1_2_j_5_false (j : ℕ) (hj : 3 ≤ j) : ¬ Conjecture1For 2 j 5'''),
 ]
 
 DEFS_TWO_HEAD = '''module
