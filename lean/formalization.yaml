@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Two conjectures on the cd-index of the Boolean lattice are false"
+  description: >-
+    The cd-index of the Boolean lattice B_n is the polynomial in c = a + b and d = ab + ba
+    whose expansion is the ab-index of B_n. The coefficient of a word in the ab-index is the
+    number of the permutations of length n with that descent word. S. Mahajan
+    (arXiv:math/0211390, 2002) wrote beta(m_1, ..., m_k) for the coefficient of the word
+    c^m_1 d c^m_2 d ... d c^m_k and made four conjectures, with numerical data to rank 14.
+    Conjecture 1 says that for fixed i < j and l the sequence beta(i, ..., i, j, i, ..., i),
+    with j at the position k = 1, ..., l, is reverse unimodal. Conjecture 3 says that
+    beta(M, m_1, L, n_1, N) > beta(M, m_2, L, n_2, N) if the pair (m_1, n_1) is strictly
+    better balanced than the pair (m_2, n_2). This formalization proves in Lean 4 that both
+    conjectures are false. For i = 2, j = 3, l = 5 (rank 20) the five values are 20985240240,
+    18526714104, 18599890400, 18526714104, 20985240240. For M = (0), L = (0, 7), N empty and
+    the pairs (5, 5) and (4, 6) (rank 26) the values are 1287894857340 and 1288645806880.
+    The Lean proof shows that the cd-index exists and is unique for each n, proves a
+    recursion for it for all n, and then the Lean kernel checks tables of coefficients.
+    The source is a preprint. Conjecture 2 and Conjecture 4 are not refuted. No infinite
+    family of counterexamples is proved. Lean does not define graded posets. It uses the
+    classical count of permutations by descent set as the definition of the ab-index of the
+    Boolean lattice. The proof does not use native_decide.
+  authors: ["Mike Sellitto"]
+  responsible_maintainers: ["Mike Sellitto"]
+  license: "MIT"
+sources:
+  - title: "Two conjectures on the cd-index of the Boolean lattice are false"
+    id: "https://github.com/mikesellitto/cd-index-boolean-lattice"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      This repository is the first presentation of the counterexamples, as far as we know.
+      On 29 November 2026 we read the lists of citing works on Semantic Scholar and OpenAlex,
+      the survey of Bayer, four later papers on the cd-index, Google Scholar, GitHub code and
+      pull requests of two large projects of machine proofs, and the full Palomar registry.
+      We found no earlier statement that the conjectures are false.
+  - title: "The cd-index of the Boolean lattice"
+    authors: ["Swapneel Mahajan"]
+    id: "arXiv:math/0211390"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The source of the definitions and of the conjectures (Conjecture 1 in Section 5.2,
+      Conjecture 3 in Section 7.1). The source is a preprint.
+  - title: "The cd-index: a survey"
+    authors: ["Margaret M. Bayer"]
+    id: "arXiv:1901.04939"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The survey describes results of the preprint. It does not mention the conjectures."
+related_formalizations: []
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06A07", "05A05", "05E45"]
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+  - declaration: "CdIndex.abIndex_apply"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.existsUnique_isCdIndex"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.isCdIndex_cdIndex"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.degree_mono"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.cdIndex_three"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.cdIndex_four"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.spikeList_2_3_5"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_1_2"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_3_2_2_2_2"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_2_3_2_2_2"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_2_2_3_2_2"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_2_2_2_3_2"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_2_2_2_2_3"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_0_5_0_7_5"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_0_4_0_7_6"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.conjecture1_2_3_5_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.conjecture1_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.strictlyBetterBalanced_5_5_4_6"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.beta_0_5_0_7_5_lt"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.conjecture3_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "CdIndex.specialCase_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "claude-code"
+      tool_setup: >-
+        AI agents (Claude, model claude-fable-5-2, in Claude Code) found the counterexamples
+        with search programs and wrote the Lean proofs, the program that makes the tables,
+        and the text. The human author gave the goal and the requirements and made the
+        decisions on publication.
+  notes: >-
+    The human author did not check the mathematics or the Lean proofs line by line. The
+    evidence for the result is the Lean kernel check and the checks in the README.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A second AI agent, separate from the agent that wrote the Lean proofs, compared the
+    definitions and the conjectures with the text of the paper, wrote its own program with a
+    different recursion, and got the same seven numbers. It also compared the cd-index with
+    a full count of permutations for n at most 8. No person with expert knowledge reviewed
+    the work. The author of the paper did not confirm the counterexamples.

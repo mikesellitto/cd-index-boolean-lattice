@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "CdIndex",
+  "theorem_names": [
+    "CdIndex.abIndex_apply",
+    "CdIndex.existsUnique_isCdIndex",
+    "CdIndex.isCdIndex_cdIndex",
+    "CdIndex.degree_mono",
+    "CdIndex.cdIndex_three",
+    "CdIndex.cdIndex_four",
+    "CdIndex.spikeList_2_3_5",
+    "CdIndex.beta_1_2",
+    "CdIndex.beta_3_2_2_2_2",
+    "CdIndex.beta_2_3_2_2_2",
+    "CdIndex.beta_2_2_3_2_2",
+    "CdIndex.beta_2_2_2_3_2",
+    "CdIndex.beta_2_2_2_2_3",
+    "CdIndex.beta_0_5_0_7_5",
+    "CdIndex.beta_0_4_0_7_6",
+    "CdIndex.conjecture1_2_3_5_false",
+    "CdIndex.conjecture1_false",
+    "CdIndex.strictlyBetterBalanced_5_5_4_6",
+    "CdIndex.beta_0_5_0_7_5_lt",
+    "CdIndex.conjecture3_false",
+    "CdIndex.specialCase_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
