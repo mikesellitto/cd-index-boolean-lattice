@@ -26,7 +26,7 @@ project:
     member j = 3 of the first family and the member j = 7 of the third family are the
     counterexamples that the earlier submission proves in Lean. The README of the earlier
     submission also reports that Conjecture 1 is false for i = 2, l = 5 and each j from 3
-    to 60. That report is the result of a search program and has no Lean proof. No other
+    to 60. That report is the result of a search program and has no Lean proof in the earlier submission, except for j = 3. No other
     member is in the earlier submission. The proof of the
     families shows that beta(A, j, B) is a polynomial in j of bounded degree, and then the
     Lean kernel checks forward differences. Conjecture 4 is not refuted. The source is a
@@ -49,7 +49,7 @@ sources:
       of the third family are the counterexamples that the earlier submission proves in
       Lean. The README of the earlier submission also reports that Conjecture 1 is false
       for i = 2, l = 5 and each j from 3 to 60. That report is the result of a search
-      program and has no Lean proof. No other member is in the earlier submission. The
+      program and has no Lean proof in the earlier submission, except for j = 3. No other member is in the earlier submission. The
       theorems beta_rec and beta_zero are not
       new. They are from the preprint of Mahajan. They are its list recursion and the
       start value of that recursion. See the next source. The preprint states the symmetry
@@ -103,7 +103,7 @@ related_formalizations:
       definitions and the library of the earlier submission. The member j = 3 of the first
       family and the member j = 7 of the third family of this entry are the
       counterexamples of the earlier submission. The README of the earlier submission
-      also reports, without a Lean proof, that Conjecture 1 is false for i = 2, l = 5 and
+      also reports, without a Lean proof except for j = 3, that Conjecture 1 is false for i = 2, l = 5 and
       each j from 3 to 60.
 classification:
   arxiv: ["math.CO"]

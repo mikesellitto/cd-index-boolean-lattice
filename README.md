@@ -93,7 +93,7 @@ A search program gave these results. The first part of this repository does not 
 
 - Conjecture 1 has no counterexample below the degree 19.
 - Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25.
-- Conjecture 1 is also false for i = 2, l = 5 and each j from 3 to 60. The first part does not check this in Lean. The addition proves it for each j ≥ 3 (theorem `conjecture1_2_j_5_false`).
+- Conjecture 1 is also false for i = 2, l = 5 and each j from 3 to 60. The first part proves in Lean the case j = 3 only. The addition proves it for each j ≥ 3 (theorem `conjecture1_2_j_5_false`).
 
 ## What Lean proves
 
@@ -327,7 +327,7 @@ The family F1 shows that Conjecture 1 is false for i = 2, l = 5 and each j ≥ 3
 The family F2 gives infinitely many counterexamples to Conjecture 2.
 The family F3 gives infinitely many counterexamples to Conjecture 3.
 
-The member j = 3 of the family F1 and the member j = 7 of the family F3 are the counterexamples that the first part of this repository proves in Lean. The README of the first part also reports that Conjecture 1 is false for i = 2, l = 5 and each j from 3 to 60. That report is the result of a search program and has no Lean proof. No other member is in the first part.
+The member j = 3 of the family F1 and the member j = 7 of the family F3 are the counterexamples that the first part of this repository proves in Lean. The README of the first part also reports that Conjecture 1 is false for i = 2, l = 5 and each j from 3 to 60. That report is the result of a search program. The first part has a Lean proof for j = 3 only. The addition proves the report for each j ≥ 3 (theorem `conjecture1_2_j_5_false`). No other member is in the first part.
 The paper states the symmetry β(v) = β(v*) for the reverse v* of a word v (Section 1.3). The second inequality of the family F1 is the mirror image of the first inequality under this symmetry. Lean does not use the symmetry. Lean proves each of the two inequalities from the table.
 
 ### What Lean proves in the addition
