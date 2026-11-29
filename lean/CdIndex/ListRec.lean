@@ -184,8 +184,9 @@ theorem lbeta_rec (M : List ℕ) (hM : M ≠ []) (h0 : M ≠ [0]) :
 theorem lbeta_zero : lbeta [0] = 1 := by
   simp [lbeta, mono, gamma_nil]
 
-/-- The recursion `β(M) = β(S(M))` of the paper. The first sum has one term for each positive
-entry of `M`. The second sum has one term for each pair of adjacent entries of `M`. -/
+/-- The recursion `β(M) = β(S(M))` of the paper, for a list `M` that is not empty and is not
+`(0)`. The first sum has one term for each positive entry of `M`. The second sum has one term
+for each pair of adjacent entries of `M`. -/
 theorem beta_rec (M : List ℕ) (hM : M ≠ []) (h0 : M ≠ [0]) :
     beta M = ((decrements M).map beta).sum + ((merges M).map beta).sum := by
   rw [beta_eq_lbeta M hM, lbeta_rec M hM h0]

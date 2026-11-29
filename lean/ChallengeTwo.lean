@@ -59,7 +59,7 @@ Conjecture 1 is in Section 5.2.
 > {a_{i,j}^1} > {a_{i,j}^2}, is a special case of Theorem […], part (1) in Section 7. The
 > remaining cases of the conjecture are open.
 
-Conjecture 3 is in Section 7.1.
+Conjecture 2, Conjecture 3 and Conjecture 4 are in Section 7.1.
 
 > Let m_1, m_2, n_1, n_2 be non-negative integers such that m_1 + n_1 = m_2 + n_2. We say that a
 > pair (m_1,n_1) is better balanced than a pair (m_2,n_2) if |m_1 − n_1| ≤ |m_2 − n_2|. And we
@@ -119,8 +119,9 @@ How this file states the definitions.
 * A cd-word is a `List CD`. A cd-polynomial is a function with finite support from the cd-words
   to the integers.
 * `expand Φ` replaces `c` with `a + b` and `d` with `a b + b a`.
-* `IsCdIndex n Φ` says that the expansion of `Φ` is the ab-index of `B_n`. The theorem
-  `existsUnique_isCdIndex` says that exactly one such `Φ` exists for each `n ≥ 1`.
+* `IsCdIndex n Φ` says that the expansion of `Φ` is the ab-index of `B_n`. The first entry
+  (`Challenge.lean`) states and checks the theorem `existsUnique_isCdIndex`: exactly one such
+  `Φ` exists for each `n ≥ 1`. This file does not state it again.
 * `cdIndex n` is the cd-polynomial `Ψ(B_n)`. The definition uses the axiom of choice. The
   definition does not contain a recursion.
 * `mono M` is the cd-word of the list `M`. `beta M` is the number `β(M)` of the paper.
@@ -136,10 +137,13 @@ How this file states the definitions.
 * `SpecialCase` is the special case in the theorem of Section 7.2, with the added condition
   `1 ≤ n`. For `n = 0` the list `(M, n−1, L, m+1)` has a negative entry, and the paper defines
   the coefficient of such a list to be zero.
-* `beta_rec` is the lemma `β(S(M)) = β(M)` for a list `M` that is not empty and is not `(0)`.
-  For the list `(0)` the sum `S(M)` is empty and `β((0)) = 1`.
-* The three theorems with a number `j` give infinite families of counterexamples to
-  Conjecture 1, Conjecture 2 and Conjecture 3. The source does not contain these families.
+* `beta_rec` is the lemma `β(S(M)) = β(M)` with the list formula for `S(M)`, for a list `M`
+  that is not empty and is not `(0)`. For the list `(0)` the two sums of the list formula have
+  no term. The paper gives `S(1) = e` for this case. This file states `β((0)) = 1` as the
+  separate theorem `beta_zero`.
+* The five theorems with a number `j` give three infinite families of counterexamples: one
+  family for Conjecture 1, one for Conjecture 2 and one for Conjecture 3. The source does not
+  contain these families.
 * `Conjecture2` is Conjecture 2. The list `(M, m, L, n)` is `M ++ m :: (L ++ [n])`. The list
   `L` can be empty, as in the paper. The list `M` is not empty.
 * `decrements M` contains the lists of the first sum of `S(M)`. Such a list has one positive
@@ -162,7 +166,8 @@ def descentWord {n : ℕ} (π : Equiv.Perm (Fin n)) : List Bool :=
 abbrev ABPoly := List Bool →₀ ℤ
 
 /-- The ab-index of the Boolean lattice `B_n`: the sum of the descent words of all permutations of
-length `n`. See `abIndex_apply`. -/
+length `n`. The first entry (`Challenge.lean`) states and checks the theorem `abIndex_apply`.
+This file does not state it again. -/
 noncomputable def abIndex (n : ℕ) : ABPoly :=
   ∑ π : Equiv.Perm (Fin n), Finsupp.single (descentWord π) 1
 
@@ -194,7 +199,8 @@ def IsCdIndex (n : ℕ) (Φ : CDPoly) : Prop :=
   expand Φ = abIndex n
 
 open Classical in
-/-- The cd-index `Ψ(B_n)` of the Boolean lattice `B_n`. See `isCdIndex_cdIndex`. -/
+/-- The cd-index `Ψ(B_n)` of the Boolean lattice `B_n`. The first entry (`Challenge.lean`) states
+and checks the theorem `isCdIndex_cdIndex`. This file does not state it again. -/
 noncomputable def cdIndex (n : ℕ) : CDPoly :=
   if h : ∃ Φ, IsCdIndex n Φ then Classical.choose h else 0
 
@@ -210,7 +216,9 @@ def degree : List CD → ℕ
   | CD.c :: v => degree v + 1
   | CD.d :: v => degree v + 2
 
-/-- The degree `m_1 + ⋯ + m_k + 2 (k - 1)` of the list `(m_1, …, m_k)`. See `degree_mono`. -/
+/-- The degree `m_1 + ⋯ + m_k + 2 (k - 1)` of the list `(m_1, …, m_k)`. The first entry
+(`Challenge.lean`) states and checks the theorem `degree_mono`. This file does not state it
+again. -/
 def listDegree (M : List ℕ) : ℕ :=
   M.sum + 2 * (M.length - 1)
 
@@ -293,8 +301,9 @@ theorem beta_14_2_8_0_3_lt : beta [14, 2, 8, 0, 3] < beta [14, 3, 8, 0, 2] := by
 theorem conjecture2_false : ¬ Conjecture2 := by
   sorry
 
-/-- The recursion `β(M) = β(S(M))` of the paper. The first sum has one term for each positive
-entry of `M`. The second sum has one term for each pair of adjacent entries of `M`. -/
+/-- The recursion `β(M) = β(S(M))` of the paper, for a list `M` that is not empty and is not
+`(0)`. The first sum has one term for each positive entry of `M`. The second sum has one term
+for each pair of adjacent entries of `M`. -/
 theorem beta_rec (M : List ℕ) (hM : M ≠ []) (h0 : M ≠ [0]) :
     beta M = ((decrements M).map beta).sum + ((merges M).map beta).sum := by
   sorry

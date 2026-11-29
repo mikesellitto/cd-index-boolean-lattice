@@ -11,20 +11,24 @@ project:
     proves three more results in Lean 4. First, Conjecture 2 is false. Conjecture 2 says
     that beta(M, m, L, n) >= beta(M, n, L, m) if n > m and the list M is not empty. For
     M = (14), m = 2, L = (8, 0), n = 3 the values are 248291708643500760 and
-    248661783213228000 (rank 36). Second, the list recursion of the preprint of Mahajan
-    is true for each list M that is not the empty list and is not the list (0). The list
-    (0) has a separate start value, beta((0)) = 1. This recursion is a result of the
-    preprint. It is not a new result. Lean proves it from the definition by descent sets.
-    Third, three new infinite families: beta(2, j, 2, 2, 2) < beta(2, 2, j, 2, 2) for
-    each j >= 3, thus Conjecture 1 is false for i = 2, l = 5 and each j >= 3.
+    248661783213228000 (rank 36). Second, Lean proves the list recursion of the preprint
+    (Lemma 3.2 in Section 3.1, with the list formula of Lemma 4.4 in Section 4.1) for each
+    list M that is not the empty list and is not the list (0). For the list (0) the list
+    formula has no term. The preprint uses S(1) = e for this case. Lean states this case as
+    the separate value beta((0)) = 1. This recursion is a result of the preprint. It is not
+    a new result. Lean proves it from the definition by descent sets. Third, Lean proves
+    three infinite families. beta(2, j, 2, 2, 2) < beta(2, 2, j, 2, 2) and
+    beta(2, 2, 2, j, 2) < beta(2, 2, j, 2, 2) for each j >= 3. Thus the sequence increases
+    and then decreases, and Conjecture 1 is false for i = 2, l = 5 and each j >= 3.
     beta(j, 2, 8, 0, 3) < beta(j, 3, 8, 0, 2) for each j >= 14, against Conjecture 2.
     beta(0, 5, 0, j, 5) < beta(0, 4, 0, j, 6) for each j >= 7, against Conjecture 3. The
-    proof of the families shows that beta(A, j, B) is a polynomial in j of bounded degree,
-    and then the Lean kernel checks forward differences. Conjecture 4 is not refuted. A
-    program that Lean does not check found no counterexample to Conjecture 4 to the degree
-    40. The source is a preprint. Lean does not define graded posets. It uses the classical
-    count of permutations by descent set as the definition of the ab-index of the Boolean
-    lattice. The proof does not use native_decide.
+    member j = 3 of the first family and the member j = 7 of the third family are the
+    counterexamples of the earlier submission. All other members are new. The proof of the
+    families shows that beta(A, j, B) is a polynomial in j of bounded degree, and then the
+    Lean kernel checks forward differences. Conjecture 4 is not refuted. The source is a
+    preprint. Lean does not define graded posets. It uses the classical count of
+    permutations by descent set as the definition of the ab-index of the Boolean lattice.
+    The proof does not use native_decide.
   authors: ["Mike Sellitto"]
   responsible_maintainers: ["Mike Sellitto"]
   license: "MIT"
@@ -37,28 +41,42 @@ sources:
       The new results are the counterexample to Conjecture 2 (beta_14_2_8_0_3,
       beta_14_3_8_0_2, beta_14_2_8_0_3_lt, conjecture2_false) and the three infinite
       families (beta_2_j_2_2_2_lt, beta_2_2_2_j_2_lt, beta_j_2_8_0_3_lt, beta_0_5_0_j_5_lt,
-      conjecture1_2_j_5_false). The theorems beta_rec and beta_zero are not new. They are
-      the list recursion of the preprint of Mahajan and its start value. See the next
-      source. This repository is the first presentation of the new results, as far as we
-      know. On 29
-      November 2026 we read the lists of the works that cite the preprint, the survey of
-      Bayer, the papers of Ehrenborg and of Fan and He, GitHub code and pull requests of
-      projects of machine proofs, and the Palomar registry. We found no earlier statement
-      that the conjectures are false.
+      conjecture1_2_j_5_false). The member j = 3 of the first family and the member j = 7
+      of the third family are the counterexamples of our earlier submission from this
+      repository. All other members are new. The theorems beta_rec and beta_zero are not
+      new. They are from the preprint of Mahajan. They are its list recursion and the
+      start value of that recursion. See the next source. The preprint states the symmetry
+      beta(v) = beta(v*) for the reverse v* of a word v (Section 1.3). The statement
+      beta_2_2_2_j_2_lt is the mirror image of the statement beta_2_j_2_2_2_lt under this
+      symmetry. Lean does not use the symmetry. Lean proves each of the two statements
+      from the tables. This repository is the first presentation of the new results, as
+      far as we know. We searched for prior work for this entry on 29 November 2026. We
+      read the titles of the works that cite the preprint. We searched GitHub code for
+      "0211390". We searched the pull requests of lefttosolve2/open-math-agents for
+      "0211390", "Mahajan" and "cd-index". We read the list of the results of
+      aliromman/math. We read the list of recent entries of the Palomar registry. We did
+      not search GitLab or Google Scholar for this entry. We found no earlier statement
+      that the conjectures are false, other than our earlier submission. The README
+      describes the search for the earlier submission in the section "Prior work".
   - title: "The cd-index of the Boolean lattice"
     authors: ["Swapneel Mahajan"]
     id: "arXiv:math/0211390"
     type: "paper"
+    location: "Lemma 3.2 and Theorem 2 in Section 3.1, Lemma 4.4 in Section 4.1, Conjecture 1 in Section 5.2, Conjectures 2 to 4 in Section 7.1"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
       The source of the definitions, of the conjectures and of the list recursion. The
-      theorems beta_rec and beta_zero formalize the recursion beta(M) = beta(S(M)) of this
-      preprint and its start value. The preprint states the recursion. This repository
-      gives a Lean proof of it from the count of permutations by descent set. The
-      counterexamples and the infinite families are not in the preprint. The registry
-      rule for an original result permits only the relationships background and other,
-      thus this entry has the relationship background. The source is a preprint.
+      theorems beta_rec and beta_zero are from this preprint. They are not new results.
+      The preprint states the recursion beta(S(v)) = beta(v) as Lemma 3.2 in Section 3.1.
+      The list form of S is Lemma 4.4 in Section 4.1. The start value follows from
+      S(1) = e in Theorem 2 and from Psi(B_1) = 1. The theorem beta_rec is the recursion
+      with the list formula, for each list that is not empty and is not (0). The theorem
+      beta_zero is the start value beta((0)) = 1. This repository gives a Lean proof of
+      the two theorems from the count of permutations by descent set. The counterexamples
+      and the infinite families are not in the preprint. The registry rule for an original
+      result permits only the relationships background and other, thus this entry has the
+      relationship background. The source is a preprint.
   - title: "The cd-index: a survey"
     authors: ["Margaret M. Bayer"]
     id: "arXiv:1901.04939"
@@ -66,7 +84,17 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: "The survey describes results of the preprint. It does not mention the conjectures."
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/mikesellitto/cd-index-boolean-lattice"
+    relationship: "builds-on"
+    note: >-
+      The earlier submission from the same repository. It proves that Conjecture 1 and
+      Conjecture 3 are false. It is submitted to the Palomar registry. It is not registered
+      yet, thus it has no registry identifier. Its comparator configuration is
+      lean/comparator.json. Its statement file is lean/Challenge.lean. This entry uses the
+      definitions and the library of the earlier submission. The member j = 3 of the first
+      family and the member j = 7 of the third family of this entry are the
+      counterexamples of the earlier submission.
 classification:
   arxiv: ["math.CO"]
   msc2020: ["06A07", "05A05", "05E45"]
@@ -135,6 +163,9 @@ automation:
 review:
   status: "agent-reviewed"
   notes: >-
-    A separate AI reviewer agent compared the statements with the text of the paper, wrote
-    its own program, and built the project from a clean copy. No person with expert
-    knowledge reviewed the work. The author of the paper did not confirm the results.
+    A separate AI reviewer agent compared the statements and the text of this entry with
+    the source of the preprint. That reviewer did not build the project. An AI agent built
+    the two libraries of this entry and ran the axiom check on the computer of the author.
+    That build was not a build from a clean copy. The comparator tool did not run on that
+    computer. No person with expert knowledge reviewed the work. The author of the paper
+    did not confirm the results.

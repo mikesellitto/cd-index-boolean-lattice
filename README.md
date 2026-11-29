@@ -94,7 +94,7 @@ A search program gave these results. Lean does not check them.
 - Conjecture 1 has no counterexample below the degree 19.
 - Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25.
 - Conjecture 1 is also false for i = 2, l = 5 and each j from 3 to 60.
-- Conjecture 2 has no counterexample below the degree 35. It has 13 counterexamples at the degree 35. Conjecture 4 has no counterexample to the degree 40.
+- Conjecture 2 has no counterexample below the degree 35. It has 13 counterexamples at the degree 35.
 
 ## What Lean proves
 
@@ -325,10 +325,12 @@ The kernel verifies each subtree in a separate theorem. The method is the method
 
 ### The recursion in the list notation
 
-The paper proves β(S(M)) = β(M). In the list notation the sum S(M) has two parts.
+The recursion is a result of the paper. It is not a new result.
+The paper proves β(S(v)) = β(v) for each cd-word v (Lemma 3.2 in Section 3.1). In the list notation the sum S(M) has two parts (Lemma 4.4 in Section 4.1).
 The first part has one list for each positive entry of M. That entry is decreased by 1.
 The second part has one list for each pair of adjacent entries m and m' of M. The two entries are replaced with the one entry m + m' + 1.
-The Lean functions `decrements` and `merges` give these lists. The theorem `beta_rec` is the recursion. Lean proves it from the recursion for cd-words.
+The Lean functions `decrements` and `merges` give these lists. The theorem `beta_rec` is the recursion with this list formula, for each list M that is not empty and is not (0). Lean proves it from the recursion for cd-words.
+For the list (0) the two parts have no list. The paper gives S(1) = e for this case (Theorem 2 in Section 3.1). Lean states this case as the separate theorem `beta_zero`: β((0)) = 1.
 
 ### The infinite families
 
@@ -352,6 +354,9 @@ The kernel reads the values D(0), ..., D(W) from a verified table.
 The family F1 shows that Conjecture 1 is false for i = 2, l = 5 and each j ≥ 3.
 The family F2 gives infinitely many counterexamples to Conjecture 2.
 The family F3 gives infinitely many counterexamples to Conjecture 3.
+
+The member j = 3 of the family F1 and the member j = 7 of the family F3 are the counterexamples of the first part of this repository. All other members are new.
+The paper states the symmetry β(v) = β(v*) for the reverse v* of a word v (Section 1.3). The second inequality of the family F1 is the mirror image of the first inequality under this symmetry. Lean does not use the symmetry. Lean proves each of the two inequalities from the table.
 
 ### What Lean proves in the addition
 
@@ -408,6 +413,7 @@ The check of the table for degree 35 needed 50 seconds and a peak memory of 5.5 
 ### Not verified in the addition
 
 - The comparator tool did not run on this computer.
+- The build of the addition on the computer of the author was not a build from a clean copy.
 - No person checked the Lean proofs line by line. An AI agent wrote them.
-- Prior work for the addition, on 2026-11-29: we read the titles of the works that cite the preprint. We searched GitHub code for "0211390". We searched the pull requests of `lefttosolve2/open-math-agents` for "0211390", "Mahajan" and "cd-index". We read the list of the results of `aliromman/math`. We read the list of recent entries of the Palomar registry. We found nothing about these conjectures. We did not search GitLab or Google Scholar for the addition.
+- Prior work for the addition, on 2026-11-29: we read the titles of the works that cite the preprint. We searched GitHub code for "0211390". We searched the pull requests of `lefttosolve2/open-math-agents` for "0211390", "Mahajan" and "cd-index". We read the list of the results of `aliromman/math`. We read the list of recent entries of the Palomar registry. We found no earlier statement that the conjectures are false, other than the first part of this repository. We did not search GitLab or Google Scholar for the addition.
 - The author of the paper did not confirm the counterexamples.
