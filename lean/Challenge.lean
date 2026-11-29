@@ -135,7 +135,8 @@ namespace CdIndex
 at the index `i` is `b` if `π (i + 1) < π i`. If not, the letter is `a`. The value `true` is the
 letter `b`. -/
 def descentWord {n : ℕ} (π : Equiv.Perm (Fin n)) : List Bool :=
-  List.ofFn fun i : Fin (n - 1) => decide (π ⟨i + 1, by omega⟩ < π ⟨i, by omega⟩)
+  List.ofFn fun i : Fin (n - 1) => decide (π ⟨i + 1, Nat.add_lt_of_lt_sub i.isLt⟩ <
+      π ⟨i, Nat.lt_of_lt_of_le i.isLt (Nat.sub_le n 1)⟩)
 
 /-- A polynomial in the non-commuting variables `a` and `b` with integer coefficients. -/
 abbrev ABPoly := List Bool →₀ ℤ
