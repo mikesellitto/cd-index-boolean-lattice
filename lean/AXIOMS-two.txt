@@ -1,0 +1,4 @@
+'CdIndex.beta_14_2_8_0_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CdIndex.beta_14_3_8_0_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CdIndex.beta_14_2_8_0_3_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CdIndex.conjecture2_false' depends on axioms: [propext, Classical.choice, Quot.sound]

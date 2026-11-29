@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Make ChallengeTwo.lean, CdIndex/DefsTwo.lean, AuditTwo.lean and comparator-two.json.
+The script copies the definitions of Challenge.lean from tools/gen.py. The new definitions are
+written one time here. Thus ChallengeTwo.lean and the solution library have the same text.
+The script also checks that each theorem statement occurs word for word in the proof files.
+Usage: python3 tools/gen2.py   (run in the directory lean/)"""
+import json
+import pathlib
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gen  # noqa: E402
+
+here = pathlib.Path(__file__).resolve().parent.parent
+
+OLD_TITLE = '# Two conjectures on the cd-index of the Boolean lattice are false'
+NEW_TITLE = '# Conjecture 2 on the cd-index of the Boolean lattice is false'
+OLD_SCOPE = '''This file refutes Conjecture 1 and Conjecture 3. It does not refute Conjecture 2. It does not
+refute Conjecture 4.
+'''
+NEW_SCOPE = '''This file refutes Conjecture 2. This file also gives infinite families of counterexamples.
+This file does not refute Conjecture 4.
+
+The paper gives a recursion for the coefficients (Section 3.1 and Section 4.1).
+
+> Lemma. Let v be any cd-monomial of non-negative degree. Then β(S(v)) = β(v).
+
+> We follow the convention that a list cannot have negative entries. If a list with negative
+> entries appears in a definition or computation, then we simply ignore it. In other words, we
+> define it to be zero.
+
+> Lemma. Let M = (m_1,…,m_i,…,m_k) be any list. Then
+> S(M) = ∑_{i=1}^k (m_1,…,m_i−1,…,m_k) + ∑_{i=1}^{k−1} (m_1,…,m_i+m_{i+1}+1,…,m_k).
+'''
+OLD_TAIL = '''  the coefficient of such a list to be zero.
+'''
+NEW_TAIL = OLD_TAIL + '''* `Conjecture2` is Conjecture 2. The list `(M, m, L, n)` is `M ++ m :: (L ++ [n])`. The list
+  `L` can be empty, as in the paper. The list `M` is not empty.
+* `decrements M` contains the lists of the first sum of `S(M)`. Such a list has one positive
+  entry of `M` decreased by 1. `merges M` contains the lists of the second sum of `S(M)`. Such
+  a list has two adjacent entries `m` and `m'` of `M` replaced with the one entry `m + m' + 1`.
+'''
+
+assert OLD_TITLE in gen.HEAD and OLD_SCOPE in gen.HEAD and OLD_TAIL in gen.HEAD
+HEAD = gen.HEAD.replace(OLD_TITLE, NEW_TITLE).replace(OLD_SCOPE, NEW_SCOPE).replace(OLD_TAIL, NEW_TAIL)
+
+DEFS2 = r'''namespace CdIndex
+
+/-- Conjecture 2 of the paper. The list `(M, m, L, n)` is `M ++ m :: (L ++ [n])`. -/
+def Conjecture2 : Prop :=
+  ∀ m n : ℕ, m < n → ∀ L M : List ℕ, M ≠ [] →
+    beta (M ++ n :: (L ++ [m])) ≤ beta (M ++ m :: (L ++ [n]))
+
+/-- The lists that have one positive entry of `M` decreased by 1. -/
+def decrements : List ℕ → List (List ℕ)
+  | [] => []
+  | 0 :: M => (decrements M).map fun X => 0 :: X
+  | (m + 1) :: M => (m :: M) :: (decrements M).map fun X => (m + 1) :: X
+
+/-- The lists that have two adjacent entries `m` and `m'` of `M` replaced with the one entry
+`m + m' + 1`. -/
+def merges : List ℕ → List (List ℕ)
+  | [] => []
+  | [_] => []
+  | m :: m' :: M => ((m + m' + 1) :: M) :: (merges (m' :: M)).map fun X => m :: X
+
+end CdIndex
+'''
+
+# (file with the proof, statement)
+STMTS = [
+('Conjecture2', r'''/-- `β(14, 2, 8, 0, 3) = 248291708643500760` in `Ψ(B_36)`. -/
+theorem beta_14_2_8_0_3 : beta [14, 2, 8, 0, 3] = 248291708643500760'''),
+('Conjecture2', r'''/-- `β(14, 3, 8, 0, 2) = 248661783213228000` in `Ψ(B_36)`. -/
+theorem beta_14_3_8_0_2 : beta [14, 3, 8, 0, 2] = 248661783213228000'''),
+('Conjecture2', r'''/-- The inequality of Conjecture 2 is false for `M = (14)`, `m = 2`, `L = (8, 0)` and `n = 3`. -/
+theorem beta_14_2_8_0_3_lt : beta [14, 2, 8, 0, 3] < beta [14, 3, 8, 0, 2]'''),
+('Conjecture2', r'''/-- **Conjecture 2 is false.** -/
+theorem conjecture2_false : ¬ Conjecture2'''),
+]
+
+DEFS_TWO_HEAD = '''module
+
+public import CdIndex.Defs
+
+/-!
+# The definitions for Conjecture 2 and for the recursion
+
+The script `tools/gen2.py` writes this file. The file `ChallengeTwo.lean` contains the same
+definitions.
+-/
+
+@[expose] public section
+
+'''
+
+
+def main(stmts):
+    names = [s.split('theorem ')[1].split()[0] for _, s in stmts]
+    pre = 'module\n\npublic import Mathlib\n\n' + HEAD + '\n@[expose] public section\n\n' + gen.DEFS + '\n' + DEFS2
+    text = (pre + '\nnamespace CdIndex\n\n' +
+            ''.join(s + ' := by\n  sorry\n\n' for _, s in stmts) + 'end CdIndex\n\nend\n')
+    assert len(text.splitlines()) <= 1000 and len(text.encode()) <= 100 * 1024
+    (here / 'ChallengeTwo.lean').write_text(text)
+    (here / 'CdIndex' / 'DefsTwo.lean').write_text(DEFS_TWO_HEAD + DEFS2 + '\nend\n')
+    files = sorted({f for f, _ in stmts})
+    (here / 'CdIndexTwo.lean').write_text(
+        'module\n\npublic import CdIndex\n' + ''.join(f'public import CdIndex.{f}\n' for f in files))
+    (here / 'AuditTwo.lean').write_text(
+        'module\n\npublic import CdIndexTwo\n\n' + ''.join(f'#print axioms CdIndex.{n}\n' for n in names))
+    (here / 'comparator-two.json').write_text(json.dumps({
+        'challenge_module': 'ChallengeTwo', 'solution_module': 'CdIndexTwo',
+        'theorem_names': ['CdIndex.' + n for n in names],
+        'permitted_axioms': ['propext', 'Quot.sound', 'Classical.choice']}, indent=2) + '\n')
+    missing = []
+    for f, s in stmts:
+        p = here / 'CdIndex' / (f + '.lean')
+        t = p.read_text() if p.exists() else ''
+        if s + ' :=' not in t:
+            missing.append((f, s.splitlines()[-1]))
+    for p in sorted(here.glob('**/*.lean')):
+        if '.lake' in p.parts:
+            continue
+        n = len(p.read_text().splitlines())
+        if n > 10000:
+            missing.append((str(p), f'{n} lines'))
+    if missing:
+        for m in missing:
+            print('MISSING', m)
+        raise SystemExit(1)
+    print('ok', len(text.splitlines()), 'lines', len(text.encode()), 'bytes')
+
+
+if __name__ == '__main__':
+    main(STMTS)

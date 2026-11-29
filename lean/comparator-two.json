@@ -1,0 +1,15 @@
+{
+  "challenge_module": "ChallengeTwo",
+  "solution_module": "CdIndexTwo",
+  "theorem_names": [
+    "CdIndex.beta_14_2_8_0_3",
+    "CdIndex.beta_14_3_8_0_2",
+    "CdIndex.beta_14_2_8_0_3_lt",
+    "CdIndex.conjecture2_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
