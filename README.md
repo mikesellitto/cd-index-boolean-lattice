@@ -89,7 +89,7 @@ The proof does not use `native_decide`.
 
 ## Data that Lean does not check
 
-A search program gave these results. Lean does not check them.
+A search program gave these results. The first part of this repository does not check them in Lean.
 
 - Conjecture 1 has no counterexample below the degree 19.
 - Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25.
@@ -100,33 +100,6 @@ A search program gave these results. Lean does not check them.
 The file [`lean/Challenge.lean`](lean/Challenge.lean) has the definitions and the statements. The main statements are these.
 
 ```lean
-theorem as the definition of the ab-index of `B_n`. Thus
-  `abIndex n` is the sum of the descent words of all permutations of length `n`. Lean does not
-  verify the classical theorem.
-* A permutation of length `n` is an `Equiv.Perm (Fin n)`. The paper uses the values `1, …, n`.
-  This file uses the values `0, …, n - 1`. The order of the values is the same.
-* A cd-word is a `List CD`. A cd-polynomial is a function with finite support from the cd-words
-  to the integers.
-* `expand Φ` replaces `c` with `a + b` and `d` with `a b + b a`.
-* `IsCdIndex n Φ` says that the expansion of `Φ` is the ab-index of `B_n`. The theorem
-  `existsUnique_isCdIndex` says that exactly one such `Φ` exists for each `n ≥ 1`.
-* `cdIndex n` is the cd-polynomial `Ψ(B_n)`. The definition uses the axiom of choice. The
-  definition does not contain a recursion.
-* `mono M` is the cd-word of the list `M`. `beta M` is the number `β(M)` of the paper.
-  The cd-word of the empty list is the empty cd-word. The paper uses the empty list for the unit
-  element `e`, and `e` is not a cd-monomial. The theorems of this file do not use `beta []`.
-* `spikeList i j l k` is the list `L_{i,j}^k` of length `l`. The position `k` counts from 1.
-* `ReverseUnimodal f l` says that the sequence `f 1, …, f l` decreases to a position `p` and
-  then increases. The inequalities are not strict. Thus equal neighbours are permitted. This is
-  the weakest reading of the words of the paper. The paper has strict inequalities in the
-  proved cases.
-* `Conjecture1For i j l` is Conjecture 1 for the fixed numbers `i`, `j` and `l`.
-* `Conjecture3` is Conjecture 3. The lists `L`, `M` and `N` can be empty, as in the paper.
-* `SpecialCase` is the special case in the theorem of Section 7.2, with the added condition
-  `1 ≤ n`. For `n = 0` the list `(M, n−1, L, m+1)` has a negative entry, and the paper defines
-  the coefficient of such a list to be zero.
--/
-
 @[expose] public section
 
 namespace CdIndex
@@ -354,7 +327,7 @@ The family F1 shows that Conjecture 1 is false for i = 2, l = 5 and each j ≥ 3
 The family F2 gives infinitely many counterexamples to Conjecture 2.
 The family F3 gives infinitely many counterexamples to Conjecture 3.
 
-The member j = 3 of the family F1 and the member j = 7 of the family F3 are the counterexamples that the first part of this repository proves in Lean. The first part also reports the members j = 4 to 60 of the family F1 as the result of a search program, without a Lean proof. No other member is in the first part.
+The member j = 3 of the family F1 and the member j = 7 of the family F3 are the counterexamples that the first part of this repository proves in Lean. The README of the first part also reports that Conjecture 1 is false for i = 2, l = 5 and each j from 3 to 60. That report is the result of a search program and has no Lean proof. No other member is in the first part.
 The paper states the symmetry β(v) = β(v*) for the reverse v* of a word v (Section 1.3). The second inequality of the family F1 is the mirror image of the first inequality under this symmetry. Lean does not use the symmetry. Lean proves each of the two inequalities from the table.
 
 ### What Lean proves in the addition
