@@ -87,12 +87,12 @@ The proof does not use `native_decide`.
 - `verify.py` checks the formula β(m,n) = C(m+n+2, m+1) - 1 of the paper for m, n ≤ 5.
 - A reviewer agent wrote a separate program with two different methods: the quadratic recursion of Purtill, and the extraction of the coefficients from the counts of descent words. Both methods agree with a full count of the permutations for n ≤ 9. Both methods gave the same seven numbers.
 
-## Data that the first part does not check in Lean
+## Data from a search program
 
-A search program gave these results. The first part of this repository does not check them in Lean, except for the case j = 3 of the third item.
+A search program gave these results. Lean checks only the parts that the items below name.
 
-- Conjecture 1 has no counterexample below the degree 19.
-- Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25.
+- Conjecture 1 has no counterexample below the degree 19. Lean does not check this.
+- Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25. The first part proves in Lean one of the 12 only (theorem `beta_0_5_0_7_5_lt`). Lean does not check the absence below the degree 25, and it does not check the number 12.
 - Conjecture 1 is also false for i = 2, l = 5 and each j from 3 to 60. The first part proves in Lean the case j = 3 only. The addition proves it for each j ≥ 3 (theorem `conjecture1_2_j_5_false`).
 
 ## What Lean proves
@@ -252,7 +252,7 @@ cd lean && lake exe cache get && lake build && lake env lean Audit.lean
 ## Not verified
 
 - Lean does not define graded posets and flag h-vectors. For the Boolean lattice, the flag h-vector counts permutations by their descent set. This is a classical theorem. The Lean file uses it as the definition of the ab-index.
-- The first part does not check in Lean the data in the section "Data that the first part does not check in Lean", except for the case j = 3 of the third item. The addition proves the third item of that section for each j ≥ 3 (theorem `conjecture1_2_j_5_false`). Lean does not check the other items.
+- Lean checks only some parts of the data in the section "Data from a search program". The first part proves one of the 12 counterexamples of the second item (theorem `beta_0_5_0_7_5_lt`) and the case j = 3 of the third item (theorem `conjecture1_2_3_5_false`). The addition proves the third item for each j ≥ 3 (theorem `conjecture1_2_j_5_false`). Lean does not check the first item. Lean does not check the other parts of the second item.
 - The comparator tool did not run on this computer.
 - No person checked the Lean proofs line by line. AI agents wrote them. See `lean/formalization.yaml`.
 - The author of the paper did not confirm the counterexamples.
