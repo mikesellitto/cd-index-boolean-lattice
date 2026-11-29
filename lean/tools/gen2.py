@@ -64,9 +64,8 @@ def decrements : List ℕ → List (List ℕ)
 /-- The lists that have two adjacent entries `m` and `m'` of `M` replaced with the one entry
 `m + m' + 1`. -/
 def merges : List ℕ → List (List ℕ)
-  | [] => []
-  | [_] => []
   | m :: m' :: M => ((m + m' + 1) :: M) :: (merges (m' :: M)).map fun X => m :: X
+  | _ => []
 
 end CdIndex
 '''
