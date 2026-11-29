@@ -89,7 +89,7 @@ The proof does not use `native_decide`.
 
 ## Data that the first part does not check in Lean
 
-A search program gave these results. The first part of this repository does not check them in Lean.
+A search program gave these results. The first part of this repository does not check them in Lean, except for the case j = 3 of the third item.
 
 - Conjecture 1 has no counterexample below the degree 19.
 - Conjecture 3 has no counterexample below the degree 25. It has 12 counterexamples at the degree 25.
@@ -252,7 +252,7 @@ cd lean && lake exe cache get && lake build && lake env lean Audit.lean
 ## Not verified
 
 - Lean does not define graded posets and flag h-vectors. For the Boolean lattice, the flag h-vector counts permutations by their descent set. This is a classical theorem. The Lean file uses it as the definition of the ab-index.
-- The first part does not check in Lean the data in the section "Data that the first part does not check in Lean". The addition proves the third item of that section for each j ≥ 3 (theorem `conjecture1_2_j_5_false`). Lean does not check the other items.
+- The first part does not check in Lean the data in the section "Data that the first part does not check in Lean", except for the case j = 3 of the third item. The addition proves the third item of that section for each j ≥ 3 (theorem `conjecture1_2_j_5_false`). Lean does not check the other items.
 - The comparator tool did not run on this computer.
 - No person checked the Lean proofs line by line. AI agents wrote them. See `lean/formalization.yaml`.
 - The author of the paper did not confirm the counterexamples.

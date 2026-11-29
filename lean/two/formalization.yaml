@@ -103,7 +103,7 @@ related_formalizations:
       definitions and the library of the earlier submission. The member j = 3 of the first
       family and the member j = 7 of the third family of this entry are the
       counterexamples of the earlier submission. The README of the earlier submission
-      also reports, without a Lean proof except for j = 3, that Conjecture 1 is false for i = 2, l = 5 and
+      also reports, without a Lean proof, except for j = 3, that Conjecture 1 is false for i = 2, l = 5 and
       each j from 3 to 60.
 classification:
   arxiv: ["math.CO"]
