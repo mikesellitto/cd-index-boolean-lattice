@@ -269,7 +269,7 @@ As far as we know, the counterexamples are new. The searches ran on 2026-11-29.
 - Google Scholar, for "cd-index of the Boolean lattice" with "reverse unimodal" or "better balanced". The only result is the preprint.
 - GitHub code search for "0211390" and for "cd-index Boolean lattice Mahajan conjecture". No relevant result.
 - GitHub search of repositories and of pull requests of two large projects of machine proofs (`lefttosolve2/open-math-agents`, `the-omega-institute/trureturing`). No relevant result.
-- The full Palomar registry (1594 entries on 2026-11-29) and its list of recent entries. No entry about the cd-index.
+- The full Palomar registry (1594 entries on 2026-11-29) and its list of recent entries. No entry about the cd-index. This search ran before Palomar registered PALOMAR-2026-11-29-000117.
 
 A reviewer agent read the full text of the paper of Ehrenborg, the paper of Fan and He, and the survey of Bayer. Each cites the preprint for results that the preprint proves. None mentions the conjectures. We did not read the full text of the paper of Reading. We did not search GitLab with success.
 
