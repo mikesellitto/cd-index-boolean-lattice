@@ -82,10 +82,10 @@ The proof does not use `native_decide`.
 
 ## Checks
 
-- `python3 verify.py` uses only the standard library. It calculates the cd-index with a different recursion: Ψ(B_(n+1)) = Ψ(B_n) c + G(Ψ(B_n)), where G is the derivation with G(c) = d and G(d) = cd. It gives the same seven numbers.
+- `python3 verify.py` uses only the standard library. It calculates the cd-index with the recursion Ψ(B_(n+1)) = Ψ(B_n) c + G(Ψ(B_n)), where G is the derivation with G(c) = d and G(d) = cd. The Lean proof uses the same recursion. The script gives the same seven numbers.
 - For n ≤ 8, `verify.py` expands the cd-index and compares each coefficient with a full count of the permutations.
 - `verify.py` checks the formula β(m,n) = C(m+n+2, m+1) - 1 of the paper for m, n ≤ 5.
-- A second program, written separately from the first, gave the same seven numbers.
+- A reviewer agent wrote a separate program with two different methods: the quadratic recursion of Purtill, and the extraction of the coefficients from the counts of descent words. Both methods agree with a full count of the permutations for n ≤ 9. Both methods gave the same seven numbers.
 
 ## Data that Lean does not check
 
@@ -297,4 +297,4 @@ As far as we know, the counterexamples are new. The searches ran on 2026-11-29.
 - GitHub search of repositories and of pull requests of two large projects of machine proofs (`lefttosolve2/open-math-agents`, `the-omega-institute/trureturing`). No relevant result.
 - The full Palomar registry (1594 entries on 2026-11-29) and its list of recent entries. No entry about the cd-index.
 
-We did not read the full text of the papers of Ehrenborg and of Reading. We did not search GitLab with success.
+A reviewer agent read the full text of the paper of Ehrenborg, the paper of Fan and He, and the survey of Bayer. Each cites the preprint for results that the preprint proves. None mentions the conjectures. We did not read the full text of the paper of Reading. We did not search GitLab with success.

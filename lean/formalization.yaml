@@ -74,7 +74,7 @@ status:
     comparator_config: "comparator.json"
   - declaration: "CdIndex.degree_mono"
     sorry_count: 0
-    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    axioms: ["propext", "Quot.sound"]
     comparator_config: "comparator.json"
   - declaration: "CdIndex.cdIndex_three"
     sorry_count: 0
@@ -86,7 +86,7 @@ status:
     comparator_config: "comparator.json"
   - declaration: "CdIndex.spikeList_2_3_5"
     sorry_count: 0
-    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    axioms: []
     comparator_config: "comparator.json"
   - declaration: "CdIndex.beta_1_2"
     sorry_count: 0
@@ -160,8 +160,10 @@ automation:
 review:
   status: "agent-reviewed"
   notes: >-
-    A second AI agent, separate from the agent that wrote the Lean proofs, compared the
-    definitions and the conjectures with the text of the paper, wrote its own program with a
-    different recursion, and got the same seven numbers. It also compared the cd-index with
-    a full count of permutations for n at most 8. No person with expert knowledge reviewed
+    A reviewer AI agent, separate from the agent that wrote the Lean proofs, compared the
+    definitions and the conjectures with the text of the paper, built the project from a
+    clean copy, and wrote its own program with two methods that the Lean proof does not use
+    (the quadratic recursion of Purtill, and the extraction of the coefficients from counts
+    of descent words). Both methods agree with a full count of permutations for n at most 9
+    and gave the same seven numbers. No person with expert knowledge reviewed
     the work. The author of the paper did not confirm the counterexamples.

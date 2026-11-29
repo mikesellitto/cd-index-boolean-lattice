@@ -7,7 +7,8 @@ This script uses only the standard library and exact integers.
 Method. The cd-index of the Boolean lattice satisfies
     Psi(B_{n+1}) = Psi(B_n) c + G(Psi(B_n)),
 where G is the derivation with G(c) = d and G(d) = cd (Ehrenborg and Readdy).
-The Lean proof uses a different recursion. Thus this script is an independent check.
+The Lean proof uses the same recursion. This script is a separate program in a different
+language. It checks the numbers. It does not check the recursion by a different method.
 
 The script also expands the cd-index with c = a + b and d = ab + ba for n <= 8.
 It compares the result with the number of permutations for each descent word.
