@@ -4,6 +4,8 @@ This repository gives counterexamples to Conjecture 1 and Conjecture 3 of the pa
 "The cd-index of the Boolean lattice" by S. Mahajan (arXiv:math/0211390, 2002).
 Lean 4 checks the proofs.
 
+Palomar registered the Lean proof of the counterexamples to Conjecture 1 and Conjecture 3 as [PALOMAR-2026-11-29-000117](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000117&version=1). The registered commit is `a66b4f38a4384346904968ab9e92ed1af4d17f07`.
+
 The branch `conj2` also refutes Conjecture 2 and proves three infinite families of counterexamples. See the section "Addition: Conjecture 2 is false, and three infinite families". Conjecture 4 of the paper is not refuted.
 
 ## The source

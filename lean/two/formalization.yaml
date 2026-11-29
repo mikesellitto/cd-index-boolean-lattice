@@ -97,8 +97,8 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       The earlier submission from the same repository. It proves that Conjecture 1 and
-      Conjecture 3 are false. It is submitted to the Palomar registry. It is not registered
-      yet, thus it has no registry identifier. Its comparator configuration is
+      Conjecture 3 are false. Its Palomar registry identifier is
+      PALOMAR-2026-11-29-000117. Its comparator configuration is
       lean/comparator.json. Its statement file is lean/Challenge.lean. This entry uses the
       definitions and the library of the earlier submission. The member j = 3 of the first
       family and the member j = 7 of the third family of this entry are the
