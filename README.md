@@ -6,6 +6,8 @@ Lean 4 checks the proofs.
 
 Palomar registered the Lean proof as [PALOMAR-2026-11-29-000117](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000117&version=1). The registered commit is `a66b4f38a4384346904968ab9e92ed1af4d17f07`.
 
+The branch `conj2` has a second Lean proof. It refutes Conjecture 2 and proves three infinite families of counterexamples. Palomar registered it as [PALOMAR-2026-11-30-000012](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-30-000012&version=1). The registered commit is `6ac6e311accba4369c6eccf9d5c7ff83fb41c430`. The text below describes the branch `main` only.
+
 Conjecture 2 and Conjecture 4 of the paper are not refuted. No infinite family of counterexamples is proved.
 
 ## The source
